@@ -23,7 +23,7 @@ header{background:var(--ink);color:var(--bg)}
 .hin{max-width:1240px;margin:auto;padding:28px 20px 24px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
 h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0;font-weight:800}
 .sub{margin:6px 0 0;opacity:.8;font-size:17px}
-.big{display:flex;gap:28px}
+.big{display:flex;gap:28px;flex-wrap:wrap}
 .big div{line-height:1.1}.big b{display:block;font-size:34px;font-weight:800;color:var(--acc)}.big span{font-size:14px;opacity:.8}
 main{max-width:1240px;margin:auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:28px}
 aside{background:var(--side);border-inline:1px solid var(--line);padding:18px 18px 28px;align-self:start;position:sticky;top:0;max-height:100vh;overflow:auto}
@@ -113,7 +113,7 @@ if(/github\.io$/.test(location.hostname)){const g=document.createElement('script
 <body>
 <header><div class="hin">
 <div><h1>คลังโจทย์ TMO Shortlist</h1><p class="sub">การแข่งขันคณิตศาสตร์โอลิมปิกระดับชาติ ครั้งที่ 3–22 · เลือกโจทย์ แล้วดาวน์โหลดเป็น PDF ไปฝึก</p></div>
-<div class="big"><div><b id="nAll">829</b><span>ข้อทั้งหมด</span></div><div><b>20</b><span>ครั้ง</span></div><div><b id="nSub">–</b><span>หัวข้อย่อย</span></div></div>
+<div class="big"><div><b id="nAll">829</b><span>ข้อทั้งหมด</span></div><div><b>20</b><span>ครั้ง</span></div><div><b id="nSub">–</b><span>หัวข้อย่อย</span></div><div class="ctr2" hidden><b id="nVis">–</b><span>เข้าชม</span></div><div class="ctr2" hidden><b id="nDl">–</b><span>โหลด PDF</span></div></div>
 </div></header>
 <main>
 <aside id="side">
@@ -318,7 +318,7 @@ $('#go').onclick=async()=>{
  try{
   await document.fonts.ready;
   const blob=await build();
-  gtag('event','pdf_download',{problems:t.length,solutions:$('#fSol').value,layout:$('#fLay').value,font_size:$('#fSize').value});
+  hitPdf();gtag('event','pdf_download',{problems:t.length,solutions:$('#fSol').value,layout:$('#fLay').value,font_size:$('#fSize').value});
   const name=($('#fTitle').value||'TMO-shortlist').replace(/[\\/:*?"<>|]+/g,' ').trim()+'.pdf';
   if(dlApi){try{await dlApi.save({filename:name,data:blob});$('#msg').textContent='บันทึกไฟล์แล้ว'}catch(e){$('#msg').textContent=e&&e.code==='declined'?'ยกเลิกการบันทึก':'บันทึกไฟล์ไม่สำเร็จ ('+(e&&e.code||'error')+')'}}
   else{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
@@ -327,6 +327,16 @@ $('#go').onclick=async()=>{
  go.disabled=false;
 };
 
+// ---------- ตัวนับ ----------
+const CNT='https://abacus.jasoncameron.dev',NS='kungchayanon-tmo-shortlist',onGH=/github\.io$/.test(location.hostname);
+const fmt=n=>n>=10000?(n/1000).toFixed(n>=100000?0:1)+'K':n.toLocaleString('en-US');
+const cnt=(op,k)=>fetch(`${CNT}/${op}/${NS}/${k}`).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>j.value);
+if(onGH){
+ let first=false;try{first=!sessionStorage.getItem('tmoV');sessionStorage.setItem('tmoV','1')}catch(e){}
+ Promise.all([cnt(first?'hit':'get','visits').catch(()=>null),cnt('get','pdf').catch(e=>e===404?0:null)]).then(([v,d])=>{
+  if(v==null)return;$('#nVis').textContent=fmt(v);$('#nDl').textContent=d==null?'–':fmt(d);document.querySelectorAll('.ctr2').forEach(e=>e.hidden=false)});
+}
+const hitPdf=()=>{if(onGH)cnt('hit','pdf').then(v=>{$('#nDl').textContent=fmt(v)}).catch(()=>{})};
 fetch('problems.json').then(r=>r.json()).then(d=>{P=d;P.forEach((p,i)=>p.i=i);$('#nAll').textContent=P.length;
  const s=new Set();P.forEach(p=>p.s.forEach(x=>s.add(p.k+x)));$('#nSub').textContent=s.size;chips();filt()})
  .catch(()=>{$('#list').innerHTML='<p class="empty">โหลดข้อมูลโจทย์ไม่สำเร็จ</p>'});
