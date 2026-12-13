@@ -105,6 +105,10 @@ dialog::backdrop{background:#0008}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none;border:0;margin:0 -20px;display:none}aside.open{display:block}.tgl{display:inline-block}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+if(/github\.io$/.test(location.hostname)){const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-JCTBM2HKRZ';document.head.appendChild(g);gtag('js',new Date());gtag('config','G-JCTBM2HKRZ')}
+</script>
 </head>
 <body>
 <header><div class="hin">
@@ -243,7 +247,7 @@ $('#list').addEventListener('click',async e=>{
  const art=b.closest('.card');let d=art.querySelector('.sol');
  if(d){const open=d.hidden;d.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'ซ่อนเฉลย':'ดูเฉลย';return}
  b.textContent='กำลังโหลดเฉลย…';
- try{const S=await getSol();d=document.createElement('div');d.className='sol';d.innerHTML=solHtml(S[+b.dataset.i]);math(d);art.appendChild(d);b.setAttribute('aria-expanded','true');b.textContent='ซ่อนเฉลย'}
+ try{const S=await getSol();d=document.createElement('div');d.className='sol';d.innerHTML=solHtml(S[+b.dataset.i]);math(d);art.appendChild(d);b.setAttribute('aria-expanded','true');b.textContent='ซ่อนเฉลย';const pp=P[+b.dataset.i];gtag('event','view_solution',{problem:`TMO${pp.y} ${pp.c}`,topic:pp.k})}
  catch(_){b.textContent='โหลดเฉลยไม่สำเร็จ ลองอีกครั้ง'}
 });
 // ---------- PDF ----------
@@ -314,6 +318,7 @@ $('#go').onclick=async()=>{
  try{
   await document.fonts.ready;
   const blob=await build();
+  gtag('event','pdf_download',{problems:t.length,solutions:$('#fSol').value,layout:$('#fLay').value,font_size:$('#fSize').value});
   const name=($('#fTitle').value||'TMO-shortlist').replace(/[\\/:*?"<>|]+/g,' ').trim()+'.pdf';
   if(dlApi){try{await dlApi.save({filename:name,data:blob});$('#msg').textContent='บันทึกไฟล์แล้ว'}catch(e){$('#msg').textContent=e&&e.code==='declined'?'ยกเลิกการบันทึก':'บันทึกไฟล์ไม่สำเร็จ ('+(e&&e.code||'error')+')'}}
   else{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
