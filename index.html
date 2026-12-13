@@ -131,6 +131,7 @@ if(/github\.io$/.test(location.hostname)){const g=document.createElement('script
 <div class="cnt"><span id="nShow">0</span> ข้อ <small id="nPick" style="font-size:15px;color:var(--mute);font-weight:400"></small> <button type="button" id="clrPick" hidden style="font-size:14px;border:0;background:none;color:var(--acc);cursor:pointer;text-decoration:underline;padding:4px">ล้างที่เลือก</button></div>
 <button class="btn tgl" id="tgl">ตัวกรอง</button>
 <input type="search" id="q" placeholder="ค้นหา เช่น A3, วิลสัน" aria-label="ค้นหา">
+<button class="btn" id="rnd">🎲 สุ่มโจทย์</button>
 <button class="btn" id="pickAll">เลือกทั้งหมดที่แสดง</button>
 <button class="btn pri" id="dl">ดาวน์โหลด PDF</button>
 <div class="opts" style="flex-basis:100%">
@@ -142,6 +143,14 @@ if(/github\.io$/.test(location.hostname)){const g=document.createElement('script
 </section>
 </main>
 
+<dialog id="rdlg">
+<div class="dh"><h4>สุ่มโจทย์</h4><p id="rInfo"></p></div>
+<form class="db" method="dialog">
+<label>จำนวนข้อ<input type="text" inputmode="numeric" id="rN" value="5"></label>
+<p class="msg" id="rMsg"></p>
+<div class="row"><button class="btn" value="cancel">ปิด</button><button class="btn pri" id="rGo" type="button">สุ่มเลย</button></div>
+</form>
+</dialog>
 <dialog id="dlg">
 <div class="dh"><h4>ดาวน์โหลดเป็น PDF</h4><p id="dlgInfo"></p></div>
 <form class="db" id="frm" method="dialog">
@@ -240,6 +249,14 @@ $('#list').addEventListener('change',e=>{const c=e.target.closest('.pick');if(!c
 $('#pickAll').onclick=()=>{const all=cur.every(p=>st.pick.has(id(p)));cur.forEach(p=>all?st.pick.delete(id(p)):st.pick.add(id(p)));save();
  document.querySelectorAll('.pick').forEach(c=>c.checked=st.pick.has(c.dataset.id));updPick()};
 
+// ---------- สุ่ม ----------
+const pool=()=>{const o=$('#oOnly').checked;$('#oOnly').checked=false;filt();const L=cur.slice();$('#oOnly').checked=o;return L};
+$('#rnd').onclick=()=>{const n=pool().length;filt();$('#rInfo').textContent=`สุ่มจากโจทย์ที่ตรงกับตัวกรองตอนนี้ ${n} ข้อ (เลือกปี/หัวข้อทางซ้ายก่อนได้)`;$('#rMsg').textContent='';$('#rdlg').showModal()};
+$('#rGo').onclick=()=>{const L=pool(),n=Math.min(L.length,Math.max(1,parseInt($('#rN').value)||5));
+ if(!L.length){$('#rMsg').textContent='ไม่มีโจทย์ที่ตรงกับตัวกรอง';filt();return}
+ for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]]}
+ st.pick=new Set(L.slice(0,n).map(id));save();$('#oOnly').checked=true;filt();$('#rdlg').close();
+ gtag('event','random_pick',{count:n});document.querySelector('#list').scrollIntoView({behavior:'smooth',block:'start'})};
 // ---------- เฉลย ----------
 let SOLp=null;const getSol=()=>SOLp||(SOLp=fetch('sol.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{SOLp=null;throw e}));
 const solHtml=L=>L.map(([t,h])=>`<div class="sh">${esc(t||'แนวคิด')}</div>${h}<div class="qed">∎</div>`).join('');
