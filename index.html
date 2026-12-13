@@ -277,9 +277,9 @@ async function build(){
  const placeSol=async(p,i,hd)=>{
   if(hd)await place(`<div class="sb solhd">ข้อ ${i+1}${src?` <span style="font-weight:400;color:#666;font-size:17px">(TMO${p.y} ${esc(p.c.replace(/\$'\$/,'′'))})</span>`:''}</div>`);
   for(const [t,h] of S[p.i]){
-   await place(`<div class="sb h">${esc(t||'แนวคิด')}</div>`);
-   const tp=document.createElement('div');tp.innerHTML=h;
-   for(const el of [...tp.childNodes]){const x=el.nodeType===1?el.outerHTML:esc(el.textContent);if(!(el.textContent||'').trim()&&!(el.querySelector&&el.querySelector('img')))continue;await place(`<div class="sb">${x}</div>`)}
+   const tp=document.createElement('div');tp.innerHTML=h;let hh=`<div class="sb h">${esc(t||'แนวคิด')}</div>`;
+   for(const el of [...tp.childNodes]){const x=el.nodeType===1?el.outerHTML:esc(el.textContent);if(!(el.textContent||'').trim()&&!(el.querySelector&&el.querySelector('img')))continue;await place(`<div>${hh}<div class="sb">${x}</div></div>`);hh=''}
+   if(hh)await place(hh);
   }
   await place(`<div class="sb" style="text-align:right;padding-bottom:16px">∎</div>`);
  };
