@@ -123,7 +123,7 @@ dialog::backdrop{background:#0008}
 </aside>
 <section>
 <div class="bar">
-<div class="cnt"><span id="nShow">0</span> ข้อ <small id="nPick" style="font-size:15px;color:var(--mute);font-weight:400"></small></div>
+<div class="cnt"><span id="nShow">0</span> ข้อ <small id="nPick" style="font-size:15px;color:var(--mute);font-weight:400"></small> <button type="button" id="clrPick" hidden style="font-size:14px;border:0;background:none;color:var(--acc);cursor:pointer;text-decoration:underline;padding:4px">ล้างที่เลือก</button></div>
 <button class="btn tgl" id="tgl">ตัวกรอง</button>
 <input type="search" id="q" placeholder="ค้นหา เช่น A3, วิลสัน" aria-label="ค้นหา">
 <button class="btn" id="pickAll">เลือกทั้งหมดที่แสดง</button>
@@ -171,6 +171,7 @@ const math=el=>{try{renderMathInElement(el,KX)}catch(e){}};
 try{const s=JSON.parse(localStorage.getItem('tmoF')||'null');if(s){st.Y=new Set(s.Y);st.M=new Set(s.M);st.S=new Set(s.S);st.pick=new Set(s.pick||[])}}catch(e){}
 const save=()=>{try{localStorage.setItem('tmoF',JSON.stringify({Y:[...st.Y],M:[...st.M],S:[...st.S],pick:[...st.pick]}))}catch(e){}};
 const id=p=>p.y+'|'+p.c;
+const updPick=()=>{$('#nPick').textContent=st.pick.size?`· เลือกไว้ ${st.pick.size} ข้อ`:'';$('#clrPick').hidden=!st.pick.size};
 const codeHtml=p=>{const m=p.c.match(/^([A-Z]+)(.*)$/);return m?`<i>${esc(m[1])}</i>${esc(m[2]).replace(/\$'\$/,'′')}`:esc(p.c)};
 
 function chips(){
@@ -196,7 +197,7 @@ function filt(){
   &&(!$('#oOnly').checked||st.pick.has(id(p)))
   &&(!q||(`tmo${p.y} ${p.c} ${p.t} ${p.s.join(' ')} ${p.ce}`).toLowerCase().includes(q)));
  $('#nShow').textContent=cur.length;
- $('#nPick').textContent=st.pick.size?`· เลือกไว้ ${st.pick.size} ข้อ`:'';
+ updPick();
  shown=0;$('#list').innerHTML='';more();
 }
 function card(p){
@@ -224,13 +225,14 @@ document.addEventListener('click',e=>{
 });
 $('#clrY').onclick=()=>{st.Y.clear();save();chips();filt()};
 $('#clrM').onclick=()=>{st.M.clear();save();chips();filt()};
+$('#clrPick').onclick=()=>{st.pick.clear();save();document.querySelectorAll('.pick').forEach(c=>c.checked=false);$('#oOnly').checked?filt():updPick()};
 $('#clrS').onclick=()=>{st.S.clear();save();subs();filt()};
 $('#q').addEventListener('input',e=>{st.q=e.target.value;filt()});
 $('#oTag').onchange=filt;$('#oOnly').onchange=filt;
 $('#tgl').onclick=()=>$('#side').classList.toggle('open');
-$('#list').addEventListener('change',e=>{const c=e.target.closest('.pick');if(!c)return;c.checked?st.pick.add(c.dataset.id):st.pick.delete(c.dataset.id);save();$('#nPick').textContent=st.pick.size?`· เลือกไว้ ${st.pick.size} ข้อ`:''});
+$('#list').addEventListener('change',e=>{const c=e.target.closest('.pick');if(!c)return;c.checked?st.pick.add(c.dataset.id):st.pick.delete(c.dataset.id);save();updPick()});
 $('#pickAll').onclick=()=>{const all=cur.every(p=>st.pick.has(id(p)));cur.forEach(p=>all?st.pick.delete(id(p)):st.pick.add(id(p)));save();
- document.querySelectorAll('.pick').forEach(c=>c.checked=st.pick.has(c.dataset.id));$('#nPick').textContent=st.pick.size?`· เลือกไว้ ${st.pick.size} ข้อ`:''};
+ document.querySelectorAll('.pick').forEach(c=>c.checked=st.pick.has(c.dataset.id));updPick()};
 
 // ---------- เฉลย ----------
 let SOLp=null;const getSol=()=>SOLp||(SOLp=fetch('sol.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{SOLp=null;throw e}));
