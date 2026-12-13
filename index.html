@@ -159,7 +159,7 @@ if(/github\.io$/.test(location.hostname)){const g=document.createElement('script
 <label>ลำดับโจทย์<select id="fOrd"><option value="std">ตามหมวด แล้วตามปี</option><option value="year">ตามปี แล้วตามหมวด</option><option value="rand">สุ่ม</option></select></label>
 <label>ขนาดตัวอักษร<select id="fSize"><option value="0.75" selected>เล็ก</option><option value="0.87">กลาง</option><option value="1">ใหญ่ (แบบเดิม)</option></select></label>
 <label>เฉลย<select id="fSol"><option value="none">ไม่ใส่เฉลย</option><option value="after">ใส่เฉลยต่อจากโจทย์แต่ละข้อ</option><option value="end">รวมเฉลยไว้ท้ายเล่ม</option></select></label>
-<label class="ck"><input type="checkbox" id="fSrc" checked>แสดงปีและรหัสข้อ (เช่น TMO22 A3)</label>
+<label class="ck"><input type="checkbox" id="fSrc" checked>แสดงที่มาของโจทย์ (เช่น TMO Shortlist ครั้งที่ 22 · A3)</label>
 <label class="ck"><input type="checkbox" id="fTag">แสดงหัวข้อย่อย</label>
 <div class="prog"><i id="bar"></i></div>
 <p class="msg" id="msg"></p>
@@ -300,7 +300,7 @@ async function build(){
    pdf.addImage(part.toDataURL('image/jpeg',0.9),'JPEG',0,y,w,take);y+=take;ch-=take;sy+=px;if(ch>0)newPage()}
  };
  const placeSol=async(p,i,hd)=>{
-  if(hd)await place(`<div class="sb solhd">ข้อ ${i+1}${src?` <span style="font-weight:400;color:#666;font-size:17px">(TMO${p.y} ${esc(p.c.replace(/\$'\$/,'′'))})</span>`:''}</div>`);
+  if(hd)await place(`<div class="sb solhd">ข้อ ${i+1}${src?` <span style="font-weight:400;color:#666;font-size:17px">(TMO Shortlist ครั้งที่ ${p.y} · ${esc(p.c.replace(/\$'\$/,'′'))})</span>`:''}</div>`);
   for(const [t,h] of S[p.i]){
    const tp=document.createElement('div');tp.innerHTML=h;let hh=`<div class="sb h">${esc(t||'แนวคิด')}</div>`;
    for(const el of [...tp.childNodes]){const x=el.nodeType===1?el.outerHTML:esc(el.textContent);if(!(el.textContent||'').trim()&&!(el.querySelector&&el.querySelector('img')))continue;await place(`<div>${hh}<div class="sb">${x}</div></div>`);hh=''}
@@ -308,7 +308,7 @@ async function build(){
   }
   await place(`<div class="sb" style="text-align:right;padding-bottom:16px">∎</div>`);
  };
- await place(`<div class="hd"><h1>${esc($('#fTitle').value||'ชุดฝึก TMO Shortlist')}</h1><p>${L.length} ข้อ · ${esc([...new Set(L.map(p=>p.y))].length>3?'TMO ครั้งที่ '+Math.min(...L.map(p=>p.y))+'–'+Math.max(...L.map(p=>p.y)):'TMO ครั้งที่ '+[...new Set(L.map(p=>p.y))].sort((a,b)=>a-b).join(', '))}</p></div>`);
+ await place(`<div class="hd"><h1>${esc($('#fTitle').value||'ชุดฝึก TMO Shortlist')}</h1><p>${L.length} ข้อ · ${esc([...new Set(L.map(p=>p.y))].length>3?'TMO Shortlist ครั้งที่ '+Math.min(...L.map(p=>p.y))+'–'+Math.max(...L.map(p=>p.y)):'TMO Shortlist ครั้งที่ '+[...new Set(L.map(p=>p.y))].sort((a,b)=>a-b).join(', '))}</p></div>`);
  for(let i=0;i<L.length;i++){
   const p=L[i];
   let secJust=false;
@@ -316,7 +316,7 @@ async function build(){
    if(!first)newPage();
    await place(`<div class="sec">${MAIN[p.m]}</div>`);secJust=true;
   }
-  const head=src?`ข้อ ${i+1} <span style="font-weight:400;color:#666;font-size:17px">(TMO${p.y} ${esc(p.c.replace(/\$'\$/,'′'))} · ${esc(p.ce)})</span>`:`ข้อ ${i+1}`;
+  const head=src?`ข้อ ${i+1} <span style="font-weight:400;color:#666;font-size:17px">(TMO Shortlist ครั้งที่ ${p.y} · ${esc(p.c.replace(/\$'\$/,'′'))} · ${esc(p.ce)})</span>`:`ข้อ ${i+1}`;
   const tags=tg?`<div class="tags" style="margin:2px 0 4px">${p.s.map(s=>`<span class="tag">${esc(s)}</span>`).join(' ')}</div>`:'';
   await place(`<div class="blk"><div class="code">${head}</div>${tags}<div class="st">${p.h}</div></div>`,{force:lay==='each'&&!first&&!secJust});
   if(so==='after')await placeSol(p,i,false);
