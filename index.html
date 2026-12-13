@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คลังโจทย์ TMO Shortlist</title>
+<meta name="claude:search" content="คลังโจทย์คณิตศาสตร์โอลิมปิก TMO Shortlist ครั้งที่ 3 ถึง 22 รวม 829 ข้อ เลือกโจทย์ตามปี หมวดหลัก A C G N และหัวข้อย่อย เช่น การนับสองทาง จำนวนเชิงซ้อน AM-GM แล้วดาวน์โหลดเป็นไฟล์ PDF ชุดฝึกได้ หน้าตาเป็นตัวกรองด้านซ้ายกับรายการโจทย์ที่แสดงสูตรคณิตศาสตร์">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#13110f);--ink:light-dark(#141414,#efeae4);--mute:light-dark(#5d5d5d,#a9a29a);
+--line:light-dark(#e4e1dc,#2e2a26);--card:light-dark(#ffffff,#1b1816);--side:light-dark(#f6f4f0,#191614);
+--acc:light-dark(#d9411c,#ff6a43);--accink:#fff;--soft:light-dark(#fde9e3,#3a2019);
+--A:light-dark(#d9411c,#ff7a55);--C:light-dark(#1d6fd8,#6aa8ff);--G:light-dark(#0f8a5f,#4fd19c);--N:light-dark(#8a3fc7,#c18cff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Bai Jamjuree",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+header{background:var(--ink);color:var(--bg)}
+.hin{max-width:1240px;margin:auto;padding:28px 20px 24px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0;font-weight:800}
+.sub{margin:6px 0 0;opacity:.8;font-size:17px}
+.big{display:flex;gap:28px}
+.big div{line-height:1.1}.big b{display:block;font-size:34px;font-weight:800;color:var(--acc)}.big span{font-size:14px;opacity:.8}
+main{max-width:1240px;margin:auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:28px}
+aside{background:var(--side);border-inline:1px solid var(--line);padding:18px 18px 28px;align-self:start;position:sticky;top:0;max-height:100vh;overflow:auto}
+h2{font-size:15px;font-weight:800;margin:20px 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+h2:first-child{margin-top:4px}
+h2 button{border:0;background:none;color:var(--acc);font-size:14px;cursor:pointer;padding:4px}
+h3{font-size:14px;margin:14px 0 6px;color:var(--mute);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;min-height:36px;cursor:pointer;font-size:15px;line-height:1.3;text-align:start}
+.chip small{color:var(--mute);margin-inline-start:4px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true] small{color:inherit;opacity:.7}
+.chip.m{font-weight:800;min-width:64px}
+.chip.m[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.chip:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.yrs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.yrs .chip{padding:5px 0;text-align:center}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 12px;border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar .cnt{font-weight:800;font-size:20px;margin-inline-end:auto}
+.bar .cnt span{color:var(--acc)}
+input[type=search]{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 12px;min-height:44px;font-size:16px;width:220px;max-width:100%}
+.btn{border:2px solid var(--ink);background:var(--bg);border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.opts{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;color:var(--mute);padding:8px 0 0}
+.opts label{display:flex;gap:6px;align-items:center;min-height:36px;cursor:pointer}
+.opts input{width:18px;height:18px;accent-color:var(--acc)}
+#list{padding:8px 0 40px}
+.card{border-bottom:1px solid var(--line);padding:20px 0 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.pick{width:22px;height:22px;margin-top:4px;accent-color:var(--acc);cursor:pointer}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.code{font-weight:800;font-size:19px}
+.code i{font-style:normal;color:var(--c)}
+.yr{font-size:14px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;grid-column:2}
+.tag{font-size:13px;background:var(--soft);color:var(--ink);border-radius:4px;padding:1px 8px}
+.full{font-size:14px;color:var(--mute);grid-column:2}
+.st{grid-column:2;overflow-x:auto}
+.st p{margin:.4em 0}
+.solb{grid-column:2;justify-self:start;margin-top:6px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 14px;min-height:40px;cursor:pointer;font-size:15px;font-weight:600}
+.solb[aria-expanded=true]{background:var(--soft)}
+.sol{grid-column:2;overflow-x:auto;border-left:3px solid var(--c);background:var(--card);padding:6px 16px;margin-top:8px;border-radius:0 8px 8px 0}
+.sol .sh{font-weight:700;text-decoration:underline;margin:.6em 0 .2em}
+.sol p{margin:.4em 0}
+.sol .qed{text-align:right}
+#sheet .sb{padding:0 60px 4px}
+#sheet .sb.h{font-weight:700;text-decoration:underline;padding-top:8px}
+#sheet .sb.solhd{font-size:19px;font-weight:700;text-decoration:none;color:#111;padding-top:10px}
+.fig{display:block;margin:10px auto;max-width:min(100%,420px);height:auto;background:#fff;border-radius:6px;padding:6px}
+.fig.il{display:inline-block;margin:0 4px;max-width:60px;padding:2px;vertical-align:middle}
+.ctr{text-align:center;margin:.5em 0}
+.tb{border-collapse:collapse;margin:8px auto}.tb td{border:1px solid currentColor;padding:2px 10px;text-align:center}
+.lst{margin:.3em 0}.li,.dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin:.2em 0}
+.lb{font-weight:600;min-width:2em}.dl .lb{min-width:0}
+blockquote{margin:.5em 1.5em;font-style:italic}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.more{display:block;margin:24px auto;}
+.empty{padding:60px 0;text-align:center;color:var(--mute)}
+dialog{border:0;border-radius:14px;padding:0;max-width:min(560px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0008}
+.dh{background:var(--ink);color:var(--bg);padding:18px 22px}.dh h4{margin:0;font-size:24px;font-weight:800}.dh p{margin:4px 0 0;opacity:.8;font-size:15px}
+.db{padding:16px 22px 22px;display:grid;gap:12px}
+.db label{display:grid;gap:4px;font-size:15px}
+.db input[type=text],.db select{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 12px;min-height:44px;font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.ck{display:flex!important;grid-template-columns:none;align-items:center;gap:8px!important}
+.ck input{width:18px;height:18px;accent-color:var(--acc)}
+.prog{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.msg{font-size:15px;color:var(--mute);min-height:1.4em}
+#sheet{position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#111;font:18px/1.65 "Bai Jamjuree",sans-serif}
+#sheet .blk{padding:0 60px 18px}
+#sheet .hd{padding:56px 60px 12px}
+#sheet .hd h1{font-size:34px;color:#111}
+#sheet .hd p{margin:4px 0 0;color:#555;font-size:17px}
+#sheet .sec{padding:40px 60px 6px;font-size:26px;font-weight:800;border:0}
+#sheet .code{font-size:20px}#sheet .code i{color:#111}
+#sheet .tag{background:#eee;color:#111}
+#sheet .fig{background:none}
+.tgl{display:none}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none;border:0;margin:0 -20px;display:none}aside.open{display:block}.tgl{display:inline-block}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="hin">
+<div><h1>คลังโจทย์ TMO Shortlist</h1><p class="sub">การแข่งขันคณิตศาสตร์โอลิมปิกระดับชาติ ครั้งที่ 3–22 · เลือกโจทย์ แล้วดาวน์โหลดเป็น PDF ไปฝึก</p></div>
+<div class="big"><div><b id="nAll">829</b><span>ข้อทั้งหมด</span></div><div><b>20</b><span>ครั้ง</span></div><div><b id="nSub">–</b><span>หัวข้อย่อย</span></div></div>
+</div></header>
+<main>
+<aside id="side">
+<h2>ปี (ครั้งที่) <button id="clrY">ล้าง</button></h2>
+<div class="yrs" id="years"></div>
+<h2>หัวข้อหลัก <button id="clrM">ล้าง</button></h2>
+<div class="chips" id="mains"></div>
+<h2>หัวข้อย่อย <button id="clrS">ล้าง</button></h2>
+<p class="msg" style="margin:0">เลือกได้หลายหัวข้อ ระบบจะแสดงโจทย์ที่ตรงกับหัวข้อใดหัวข้อหนึ่ง</p>
+<div id="subs"></div>
+</aside>
+<section>
+<div class="bar">
+<div class="cnt"><span id="nShow">0</span> ข้อ <small id="nPick" style="font-size:15px;color:var(--mute);font-weight:400"></small></div>
+<button class="btn tgl" id="tgl">ตัวกรอง</button>
+<input type="search" id="q" placeholder="ค้นหา เช่น A3, วิลสัน" aria-label="ค้นหา">
+<button class="btn" id="pickAll">เลือกทั้งหมดที่แสดง</button>
+<button class="btn pri" id="dl">ดาวน์โหลด PDF</button>
+<div class="opts" style="flex-basis:100%">
+<label><input type="checkbox" id="oTag" checked>แสดงหัวข้อย่อย</label>
+<label><input type="checkbox" id="oOnly">แสดงเฉพาะข้อที่เลือก</label>
+</div>
+</div>
+<div id="list"></div>
+</section>
+</main>
+
+<dialog id="dlg">
+<div class="dh"><h4>ดาวน์โหลดเป็น PDF</h4><p id="dlgInfo"></p></div>
+<form class="db" id="frm" method="dialog">
+<label>ชื่อชุดโจทย์<input type="text" id="fTitle" value="ชุดฝึก TMO Shortlist"></label>
+<label>รูปแบบหน้า<select id="fLay"><option value="each">โจทย์ละหน้า (มีที่ว่างให้ทด)</option><option value="run">เรียงต่อกัน ขึ้นหน้าใหม่เมื่อเปลี่ยนหมวด</option><option value="flow">เรียงต่อกันทั้งหมด</option></select></label>
+<label>ลำดับโจทย์<select id="fOrd"><option value="std">ตามหมวด แล้วตามปี</option><option value="year">ตามปี แล้วตามหมวด</option><option value="rand">สุ่ม</option></select></label>
+<label>เฉลย<select id="fSol"><option value="none">ไม่ใส่เฉลย</option><option value="after">ใส่เฉลยต่อจากโจทย์แต่ละข้อ</option><option value="end">รวมเฉลยไว้ท้ายเล่ม</option></select></label>
+<label class="ck"><input type="checkbox" id="fSrc" checked>แสดงปีและรหัสข้อ (เช่น TMO22 A3)</label>
+<label class="ck"><input type="checkbox" id="fTag">แสดงหัวข้อย่อย</label>
+<div class="prog"><i id="bar"></i></div>
+<p class="msg" id="msg"></p>
+<div class="row"><button class="btn" value="cancel" id="cancel">ปิด</button><button class="btn pri" id="go" type="button">สร้าง PDF</button></div>
+</form>
+</dialog>
+<div id="sheet"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const MAIN={A:'พีชคณิต (A)',C:'คอมบินาทอริก (C)',G:'เรขาคณิต (G)',N:'ทฤษฎีจำนวน (N)'};
+const KIND={A:'พีชคณิตทั่วไป',IE:'อสมการ',FE:'สมการเชิงฟังก์ชัน',C:'คอมบินาทอริก',G:'เรขาคณิต',N:'ทฤษฎีจำนวน'};
+const KORD=['A','IE','FE','C','G','N'],MORD=['A','C','G','N'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let P=[],st={Y:new Set(),M:new Set(),S:new Set(),pick:new Set(),q:''},shown=0,cur=[];
+const KX={delimiters:[{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\begin{align*}',right:'\\end{align*}',display:true},{left:'\\begin{gather*}',right:'\\end{gather*}',display:true},{left:'\\begin{equation*}',right:'\\end{equation*}',display:true},{left:'\\begin{alignat*}',right:'\\end{alignat*}',display:true},{left:'\\begin{multline*}',right:'\\end{multline*}',display:true}],throwOnError:false,
+ macros:{'\\R':'\\mathbb R','\\N':'\\mathbb N','\\Z':'\\mathbb Z','\\Q':'\\mathbb Q'}};
+const math=el=>{try{renderMathInElement(el,KX)}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('tmoF')||'null');if(s){st.Y=new Set(s.Y);st.M=new Set(s.M);st.S=new Set(s.S);st.pick=new Set(s.pick||[])}}catch(e){}
+const save=()=>{try{localStorage.setItem('tmoF',JSON.stringify({Y:[...st.Y],M:[...st.M],S:[...st.S],pick:[...st.pick]}))}catch(e){}};
+const id=p=>p.y+'|'+p.c;
+const codeHtml=p=>{const m=p.c.match(/^([A-Z]+)(.*)$/);return m?`<i>${esc(m[1])}</i>${esc(m[2]).replace(/\$'\$/,'′')}`:esc(p.c)};
+
+function chips(){
+ const cy={},cm={};P.forEach(p=>{cy[p.y]=(cy[p.y]||0)+1;cm[p.m]=(cm[p.m]||0)+1});
+ $('#years').innerHTML=Object.keys(cy).sort((a,b)=>a-b).map(y=>`<button class="chip" data-y="${y}" aria-pressed="${st.Y.has(+y)}" title="${cy[y]} ข้อ">${y}</button>`).join('');
+ $('#mains').innerHTML=MORD.map(m=>`<button class="chip m" style="--c:var(--${m})" data-m="${m}" aria-pressed="${st.M.has(m)}">${MAIN[m]} <small>${cm[m]}</small></button>`).join('');
+ subs();
+}
+function subs(){
+ const base=P.filter(p=>(!st.Y.size||st.Y.has(p.y)));
+ const ks=KORD.filter(k=>!st.M.size||st.M.has(k==='IE'||k==='FE'?'A':k));
+ let n=0;
+ $('#subs').innerHTML=ks.map(k=>{
+  const c={};base.filter(p=>p.k===k).forEach(p=>p.s.forEach(s=>c[s]=(c[s]||0)+1));
+  const names=Object.keys(c).sort((a,b)=>(a==='อื่น ๆ')-(b==='อื่น ๆ')||c[b]-c[a]);n+=names.length;
+  return `<h3>${KIND[k]} (${k})</h3><div class="chips">`+names.map(s=>{const key=k+'|'+s;return `<button class="chip" data-s="${esc(key)}" aria-pressed="${st.S.has(key)}">${esc(s)} <small>${c[s]}</small></button>`}).join('')+'</div>';
+ }).join('');
+}
+function filt(){
+ const q=st.q.trim().toLowerCase();
+ cur=P.filter(p=>(!st.Y.size||st.Y.has(p.y))&&(!st.M.size||st.M.has(p.m))
+  &&(!st.S.size||p.s.some(s=>st.S.has(p.k+'|'+s)))
+  &&(!$('#oOnly').checked||st.pick.has(id(p)))
+  &&(!q||(`tmo${p.y} ${p.c} ${p.t} ${p.s.join(' ')} ${p.ce}`).toLowerCase().includes(q)));
+ $('#nShow').textContent=cur.length;
+ $('#nPick').textContent=st.pick.size?`· เลือกไว้ ${st.pick.size} ข้อ`:'';
+ shown=0;$('#list').innerHTML='';more();
+}
+function card(p){
+ const tg=$('#oTag').checked;
+ return `<article class="card" style="--c:var(--${p.m})"><input type="checkbox" class="pick" data-id="${esc(id(p))}" ${st.pick.has(id(p))?'checked':''} aria-label="เลือก ${esc(p.c)}">
+<div class="meta"><span class="code">${codeHtml(p)}</span><span class="yr">TMO ครั้งที่ ${p.y} · ${esc(p.ce)} · ${KIND[p.k]}</span></div>
+${tg?`<div class="tags">${p.s.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div><div class="full">${esc(p.t)}</div>`:''}
+<div class="st">${p.h}</div><button class="solb" type="button" data-i="${p.i}" aria-expanded="false">ดูเฉลย</button></article>`;
+}
+function more(){
+ const L=$('#list');L.querySelector('.more')?.remove();
+ if(!cur.length){L.innerHTML='<p class="empty">ไม่พบโจทย์ที่ตรงกับตัวกรอง</p>';return}
+ const t=document.createElement('div');t.innerHTML=cur.slice(shown,shown+25).map(card).join('');
+ t.querySelectorAll('.full').forEach(math);t.querySelectorAll('.st').forEach(math);
+ while(t.firstChild)L.appendChild(t.firstChild);shown+=25;
+ if(shown<cur.length){const b=document.createElement('button');b.className='btn more';b.textContent=`แสดงเพิ่ม (เหลืออีก ${cur.length-shown} ข้อ)`;b.onclick=more;L.appendChild(b)}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.chip');if(!b)return;
+ if(b.dataset.y){const y=+b.dataset.y;st.Y.has(y)?st.Y.delete(y):st.Y.add(y);b.setAttribute('aria-pressed',st.Y.has(y));subs()}
+ else if(b.dataset.m){const m=b.dataset.m;st.M.has(m)?st.M.delete(m):st.M.add(m);b.setAttribute('aria-pressed',st.M.has(m));
+  [...st.S].forEach(k=>{const kk=k.split('|')[0];const mm=(kk==='IE'||kk==='FE')?'A':kk;if(st.M.size&&!st.M.has(mm))st.S.delete(k)});subs()}
+ else if(b.dataset.s){const s=b.dataset.s;st.S.has(s)?st.S.delete(s):st.S.add(s);b.setAttribute('aria-pressed',st.S.has(s))}
+ save();filt();
+});
+$('#clrY').onclick=()=>{st.Y.clear();save();chips();filt()};
+$('#clrM').onclick=()=>{st.M.clear();save();chips();filt()};
+$('#clrS').onclick=()=>{st.S.clear();save();subs();filt()};
+$('#q').addEventListener('input',e=>{st.q=e.target.value;filt()});
+$('#oTag').onchange=filt;$('#oOnly').onchange=filt;
+$('#tgl').onclick=()=>$('#side').classList.toggle('open');
+$('#list').addEventListener('change',e=>{const c=e.target.closest('.pick');if(!c)return;c.checked?st.pick.add(c.dataset.id):st.pick.delete(c.dataset.id);save();$('#nPick').textContent=st.pick.size?`· เลือกไว้ ${st.pick.size} ข้อ`:''});
+$('#pickAll').onclick=()=>{const all=cur.every(p=>st.pick.has(id(p)));cur.forEach(p=>all?st.pick.delete(id(p)):st.pick.add(id(p)));save();
+ document.querySelectorAll('.pick').forEach(c=>c.checked=st.pick.has(c.dataset.id));$('#nPick').textContent=st.pick.size?`· เลือกไว้ ${st.pick.size} ข้อ`:''};
+
+// ---------- เฉลย ----------
+let SOLp=null;const getSol=()=>SOLp||(SOLp=fetch('sol.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{SOLp=null;throw e}));
+const solHtml=L=>L.map(([t,h])=>`<div class="sh">${esc(t||'แนวคิด')}</div>${h}<div class="qed">∎</div>`).join('');
+$('#list').addEventListener('click',async e=>{
+ const b=e.target.closest('.solb');if(!b)return;
+ const art=b.closest('.card');let d=art.querySelector('.sol');
+ if(d){const open=d.hidden;d.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'ซ่อนเฉลย':'ดูเฉลย';return}
+ b.textContent='กำลังโหลดเฉลย…';
+ try{const S=await getSol();d=document.createElement('div');d.className='sol';d.innerHTML=solHtml(S[+b.dataset.i]);math(d);art.appendChild(d);b.setAttribute('aria-expanded','true');b.textContent='ซ่อนเฉลย'}
+ catch(_){b.textContent='โหลดเฉลยไม่สำเร็จ ลองอีกครั้ง'}
+});
+// ---------- PDF ----------
+let dlApi=null;
+if(window.claude&&claude.use){claude.use('downloads').then(d=>{dlApi=d}).catch(()=>{})}
+const target=()=>{const sel=P.filter(p=>st.pick.has(id(p)));return sel.length?sel:cur};
+$('#dl').onclick=()=>{const t=target();$('#dlgInfo').textContent=st.pick.size?`โจทย์ที่เลือกไว้ ${t.length} ข้อ`:`โจทย์ที่ตรงกับตัวกรอง ${t.length} ข้อ (ยังไม่ได้เลือกข้อใดเป็นพิเศษ)`;$('#msg').textContent=t.length>200?'ชุดใหญ่จะใช้เวลาสร้างนานขึ้น อาจเกินหนึ่งนาที':'';$('#bar').style.width='0';$('#dlg').showModal()};
+$('#cancel').onclick=()=>$('#dlg').close();
+const nextFrame=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
+async function build(){
+ let L=target().slice();
+ const ord=$('#fOrd').value,mi=m=>MORD.indexOf(m),ki=k=>KORD.indexOf(k);
+ if(ord==='std')L.sort((a,b)=>mi(a.m)-mi(b.m)||ki(a.k)-ki(b.k)||a.y-b.y||a.c.localeCompare(b.c,undefined,{numeric:true}));
+ else if(ord==='year')L.sort((a,b)=>a.y-b.y||mi(a.m)-mi(b.m)||ki(a.k)-ki(b.k)||a.c.localeCompare(b.c,undefined,{numeric:true}));
+ else for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]]}
+ const lay=$('#fLay').value,src=$('#fSrc').checked,tg=$('#fTag').checked,so=$('#fSol').value;
+ const S=so==='none'?null:await getSol();
+ const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'pt',format:'a4'});
+ const W=pdf.internal.pageSize.getWidth(),H=pdf.internal.pageSize.getHeight(),M=36;
+ const sh=$('#sheet');let y=M,first=true,lastM=null,pg=1;
+ const footer=()=>{pdf.setFontSize(9);pdf.setTextColor(140);pdf.text(String(pg),W/2,H-18,{align:'center'})};
+ const newPage=()=>{footer();pdf.addPage();pg++;y=M};
+ const place=async(html,{force=false}={})=>{
+  sh.innerHTML=html;math(sh);await Promise.all([...sh.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+  const cv=await html2canvas(sh.firstElementChild,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
+  const w=W, h=cv.height*w/cv.width; // block carries its own side padding
+  if(force&&y>M)newPage(); else if(y+h>H-M&&y>M)newPage();
+  let ch=h,sy=0;
+  while(ch>0){const room=H-M-y,take=Math.min(ch,room),px=take*cv.width/w;
+   const part=document.createElement('canvas');part.width=cv.width;part.height=Math.ceil(px);
+   part.getContext('2d').drawImage(cv,0,sy,cv.width,px,0,0,cv.width,px);
+   pdf.addImage(part.toDataURL('image/jpeg',0.9),'JPEG',0,y,w,take);y+=take;ch-=take;sy+=px;if(ch>0)newPage()}
+ };
+ const placeSol=async(p,i,hd)=>{
+  if(hd)await place(`<div class="sb solhd">ข้อ ${i+1}${src?` <span style="font-weight:400;color:#666;font-size:17px">(TMO${p.y} ${esc(p.c.replace(/\$'\$/,'′'))})</span>`:''}</div>`);
+  for(const [t,h] of S[p.i]){
+   await place(`<div class="sb h">${esc(t||'แนวคิด')}</div>`);
+   const tp=document.createElement('div');tp.innerHTML=h;
+   for(const el of [...tp.childNodes]){const x=el.nodeType===1?el.outerHTML:esc(el.textContent);if(!(el.textContent||'').trim()&&!(el.querySelector&&el.querySelector('img')))continue;await place(`<div class="sb">${x}</div>`)}
+  }
+  await place(`<div class="sb" style="text-align:right;padding-bottom:16px">∎</div>`);
+ };
+ await place(`<div class="hd"><h1>${esc($('#fTitle').value||'ชุดฝึก TMO Shortlist')}</h1><p>${L.length} ข้อ · ${esc([...new Set(L.map(p=>p.y))].length>3?'TMO ครั้งที่ '+Math.min(...L.map(p=>p.y))+'–'+Math.max(...L.map(p=>p.y)):'TMO ครั้งที่ '+[...new Set(L.map(p=>p.y))].sort((a,b)=>a-b).join(', '))}</p></div>`);
+ for(let i=0;i<L.length;i++){
+  const p=L[i];
+  let secJust=false;
+  if(lay!=='flow'&&ord!=='rand'&&p.m!==lastM){
+   if(!first)newPage();
+   await place(`<div class="sec">${MAIN[p.m]}</div>`);secJust=true;
+  }
+  const head=src?`ข้อ ${i+1} <span style="font-weight:400;color:#666;font-size:17px">(TMO${p.y} ${esc(p.c.replace(/\$'\$/,'′'))} · ${esc(p.ce)})</span>`:`ข้อ ${i+1}`;
+  const tags=tg?`<div class="tags" style="margin:2px 0 4px">${p.s.map(s=>`<span class="tag">${esc(s)}</span>`).join(' ')}</div>`:'';
+  await place(`<div class="blk"><div class="code">${head}</div>${tags}<div class="st">${p.h}</div></div>`,{force:lay==='each'&&!first&&!secJust});
+  if(so==='after')await placeSol(p,i,false);
+  first=false;lastM=p.m;
+  $('#bar').style.width=((i+1)/L.length*100)+'%';$('#msg').textContent=`กำลังสร้าง… ${i+1}/${L.length}`;await nextFrame();
+ }
+ if(so==='end'){
+  newPage();await place(`<div class="sec">เฉลย</div>`);
+  for(let i=0;i<L.length;i++){await placeSol(L[i],i,true);$('#msg').textContent=`กำลังใส่เฉลย… ${i+1}/${L.length}`;await nextFrame()}
+ }
+ footer();sh.innerHTML='';
+ return pdf.output('blob');
+}
+$('#go').onclick=async()=>{
+ const t=target();if(!t.length){$('#msg').textContent='ยังไม่มีโจทย์ให้ดาวน์โหลด';return}
+ const go=$('#go');go.disabled=true;
+ try{
+  await document.fonts.ready;
+  const blob=await build();
+  const name=($('#fTitle').value||'TMO-shortlist').replace(/[\\/:*?"<>|]+/g,' ').trim()+'.pdf';
+  if(dlApi){try{await dlApi.save({filename:name,data:blob});$('#msg').textContent='บันทึกไฟล์แล้ว'}catch(e){$('#msg').textContent=e&&e.code==='declined'?'ยกเลิกการบันทึก':'บันทึกไฟล์ไม่สำเร็จ ('+(e&&e.code||'error')+')'}}
+  else{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+   $('#msg').innerHTML=`สร้างเสร็จแล้ว ถ้าไฟล์ไม่ดาวน์โหลดเอง <a href="${u}" target="_blank" rel="noopener">กดเปิด PDF ที่นี่</a>`}
+ }catch(e){$('#msg').textContent='สร้าง PDF ไม่สำเร็จ: '+(e&&e.message||e)}
+ go.disabled=false;
+};
+
+fetch('problems.json').then(r=>r.json()).then(d=>{P=d;P.forEach((p,i)=>p.i=i);$('#nAll').textContent=P.length;
+ const s=new Set();P.forEach(p=>p.s.forEach(x=>s.add(p.k+x)));$('#nSub').textContent=s.size;chips();filt()})
+ .catch(()=>{$('#list').innerHTML='<p class="empty">โหลดข้อมูลโจทย์ไม่สำเร็จ</p>'});
+}
+</script>
+</body>
+</html>
