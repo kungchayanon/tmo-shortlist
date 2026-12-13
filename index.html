@@ -143,6 +143,7 @@ dialog::backdrop{background:#0008}
 <label>ชื่อชุดโจทย์<input type="text" id="fTitle" value="ชุดฝึก TMO Shortlist"></label>
 <label>รูปแบบหน้า<select id="fLay"><option value="each">โจทย์ละหน้า (มีที่ว่างให้ทด)</option><option value="run">เรียงต่อกัน ขึ้นหน้าใหม่เมื่อเปลี่ยนหมวด</option><option value="flow">เรียงต่อกันทั้งหมด</option></select></label>
 <label>ลำดับโจทย์<select id="fOrd"><option value="std">ตามหมวด แล้วตามปี</option><option value="year">ตามปี แล้วตามหมวด</option><option value="rand">สุ่ม</option></select></label>
+<label>ขนาดตัวอักษร<select id="fSize"><option value="0.75">เล็ก</option><option value="0.87" selected>กลาง</option><option value="1">ใหญ่ (แบบเดิม)</option></select></label>
 <label>เฉลย<select id="fSol"><option value="none">ไม่ใส่เฉลย</option><option value="after">ใส่เฉลยต่อจากโจทย์แต่ละข้อ</option><option value="end">รวมเฉลยไว้ท้ายเล่ม</option></select></label>
 <label class="ck"><input type="checkbox" id="fSrc" checked>แสดงปีและรหัสข้อ (เช่น TMO22 A3)</label>
 <label class="ck"><input type="checkbox" id="fTag">แสดงหัวข้อย่อย</label>
@@ -262,12 +263,12 @@ async function build(){
  const S=so==='none'?null:await getSol();
  const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'pt',format:'a4'});
  const W=pdf.internal.pageSize.getWidth(),H=pdf.internal.pageSize.getHeight(),M=36;
- const sh=$('#sheet');let y=M,first=true,lastM=null,pg=1;
+ const sh=$('#sheet'),fz=+$('#fSize').value||1;sh.style.width=Math.round(794/fz)+'px';let y=M,first=true,lastM=null,pg=1;
  const footer=()=>{pdf.setFontSize(9);pdf.setTextColor(140);pdf.text(String(pg),W/2,H-18,{align:'center'})};
  const newPage=()=>{footer();pdf.addPage();pg++;y=M};
  const place=async(html,{force=false}={})=>{
   sh.innerHTML=html;math(sh);await Promise.all([...sh.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
-  const cv=await html2canvas(sh.firstElementChild,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
+  const cv=await html2canvas(sh.firstElementChild,{scale:2/fz,backgroundColor:'#ffffff',useCORS:true,logging:false});
   const w=W, h=cv.height*w/cv.width; // block carries its own side padding
   if(force&&y>M)newPage(); else if(y+h>H-M&&y>M)newPage();
   let ch=h,sy=0;
@@ -304,7 +305,7 @@ async function build(){
   newPage();await place(`<div class="sec">เฉลย</div>`);
   for(let i=0;i<L.length;i++){await placeSol(L[i],i,true);$('#msg').textContent=`กำลังใส่เฉลย… ${i+1}/${L.length}`;await nextFrame()}
  }
- footer();sh.innerHTML='';
+ footer();sh.innerHTML='';sh.style.width='';
  return pdf.output('blob');
 }
 $('#go').onclick=async()=>{
