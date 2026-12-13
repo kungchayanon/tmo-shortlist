@@ -218,7 +218,7 @@ function filt(){
 function card(p){
  const tg=$('#oTag').checked;
  return `<article class="card" style="--c:var(--${p.m})"><input type="checkbox" class="pick" data-id="${esc(id(p))}" ${st.pick.has(id(p))?'checked':''} aria-label="เลือก ${esc(p.c)}">
-<div class="meta"><span class="code">${codeHtml(p)}</span><span class="yr">TMO ครั้งที่ ${p.y} · ${esc(p.ce)} · ${KIND[p.k]}</span></div>
+<div class="meta"><span class="code">${codeHtml(p)}</span><span class="yr">TMO Shortlist ครั้งที่ ${p.y} · ${esc(p.ce)} · ${KIND[p.k]}</span></div>
 ${tg?`<div class="tags">${p.s.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div><div class="full">${esc(p.t)}</div>`:''}
 <div class="st">${p.h}</div><button class="solb" type="button" data-i="${p.i}" aria-expanded="false">ดูเฉลย</button></article>`;
 }
