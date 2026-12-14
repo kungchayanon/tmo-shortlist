@@ -103,7 +103,24 @@ dialog::backdrop{background:#0008}
 #sheet .tag{background:#eee;color:#111}
 #sheet .fig{background:none}
 .tgl{display:none}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none;border:0;margin:0 -20px;display:none}aside.open{display:block}.tgl{display:inline-block}}
+#mbar,.sideHead,.sideFoot{display:none}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+dialog{max-height:calc(100dvh - 24px);overflow:auto}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}
+ aside{position:fixed;inset:0;z-index:60;max-height:none;border:0;margin:0;display:none;overflow:auto;padding:0 18px 90px;overscroll-behavior:contain}
+ aside.open{display:block}body.noscroll{overflow:hidden}
+ .sideHead{display:flex;position:sticky;top:0;z-index:2;background:var(--side);justify-content:space-between;align-items:center;padding:14px 0 10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+ .sideHead b{font-size:20px}
+ .sideFoot{display:block;position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--side);border-top:1px solid var(--line)}
+ .sideFoot .btn{width:100%}
+ .bar{position:static}.bar .tgl,.bar #rnd,.bar #dl{display:none}
+ .bar input[type=search]{flex:1 1 100%;width:auto}
+ #mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:2px solid var(--ink)}
+ #mbar .btn{flex:1;padding:8px 6px;font-size:15px}
+ body{padding-bottom:80px}
+ .big{gap:16px}.big b{font-size:26px!important}.big div:not(.ctr2)+.ctr2{border-left:0;padding-left:0}
+ .card{gap:4px 10px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>
@@ -118,6 +135,7 @@ if(/github\.io$/.test(location.hostname)){const g=document.createElement('script
 </div></header>
 <main>
 <aside id="side">
+<div class="sideHead"><b>ตัวกรอง</b><button class="btn" type="button" id="sideX">ปิด</button></div>
 <h2>ปี (ครั้งที่) <button id="clrY">ล้าง</button></h2>
 <div class="yrs" id="years"></div>
 <h2>หัวข้อหลัก <button id="clrM">ล้าง</button></h2>
@@ -125,7 +143,9 @@ if(/github\.io$/.test(location.hostname)){const g=document.createElement('script
 <h2>หัวข้อย่อย <button id="clrS">ล้าง</button></h2>
 <p class="msg" style="margin:0">เลือกได้หลายหัวข้อ ระบบจะแสดงโจทย์ที่ตรงกับหัวข้อใดหัวข้อหนึ่ง</p>
 <div id="subs"></div>
+<div class="sideFoot"><button class="btn pri" type="button" id="sideGo">ดูโจทย์ <span id="sideN"></span> ข้อ</button></div>
 </aside>
+<div id="mbar"><button class="btn" type="button" id="mF">ตัวกรอง</button><button class="btn" type="button" id="mR">🎲 สุ่ม</button><button class="btn pri" type="button" id="mD">โหลด PDF</button></div>
 <section>
 <div class="bar">
 <div class="cnt"><span id="nShow">0</span> ข้อ <small id="nPick" style="font-size:15px;color:var(--mute);font-weight:400"></small> <button type="button" id="clrPick" hidden style="font-size:14px;border:0;background:none;color:var(--acc);cursor:pointer;text-decoration:underline;padding:4px">ล้างที่เลือก</button></div>
@@ -244,7 +264,12 @@ $('#clrPick').onclick=()=>{st.pick.clear();save();document.querySelectorAll('.pi
 $('#clrS').onclick=()=>{st.S.clear();save();subs();filt()};
 $('#q').addEventListener('input',e=>{st.q=e.target.value;filt()});
 $('#oTag').onchange=filt;$('#oOnly').onchange=filt;
-$('#tgl').onclick=()=>$('#side').classList.toggle('open');
+const openSide=o=>{$('#side').classList.toggle('open',o);document.body.classList.toggle('noscroll',o);if(o)$('#sideN').textContent=$('#nShow').textContent};
+$('#tgl').onclick=()=>openSide(!$('#side').classList.contains('open'));
+$('#mF').onclick=()=>openSide(true);$('#sideX').onclick=()=>openSide(false);
+$('#sideGo').onclick=()=>{openSide(false);document.querySelector('.bar').scrollIntoView({block:'start'})};
+$('#mR').onclick=()=>$('#rnd').click();$('#mD').onclick=()=>$('#dl').click();
+new MutationObserver(()=>{$('#sideN').textContent=$('#nShow').textContent;const n=st.Y.size+st.M.size+st.S.size;$('#mF').textContent=n?`ตัวกรอง (${n})`:'ตัวกรอง'}).observe($('#nShow'),{childList:true,characterData:true,subtree:true});
 $('#list').addEventListener('change',e=>{const c=e.target.closest('.pick');if(!c)return;c.checked?st.pick.add(c.dataset.id):st.pick.delete(c.dataset.id);save();updPick()});
 $('#pickAll').onclick=()=>{const all=cur.every(p=>st.pick.has(id(p)));cur.forEach(p=>all?st.pick.delete(id(p)):st.pick.add(id(p)));save();
  document.querySelectorAll('.pick').forEach(c=>c.checked=st.pick.has(c.dataset.id));updPick()};
